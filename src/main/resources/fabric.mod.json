@@ -29,5 +29,11 @@
 		"minecraft": ">=26.4-",
 		"java": ">=25",
 		"fabric-game-rule-api-v1": "*"
+	},
+	"suggests": {
+		"polymer-core": ">=0.19.1"
+	},
+	"breaks": {
+		"polymer-core": "<0.19.1-"
 	}
 }

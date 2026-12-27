@@ -1,5 +1,9 @@
 # Changelog
 
+### 2.2.4-fork.1 (Minecraft 26.4.1)
+
+- Fixed players without the mod being unable to join dedicated servers running Fabric API 0.169.5 or newer, which now syncs game rules to clients ([#29](https://github.com/A5b84/convenient-mobgriefing/issues/29)). This requires [Polymer](https://modrinth.com/mod/polymer) on the server.
+
 ### [2.2.3](https://github.com/A5b84/convenient-mobgriefing/releases/tag/v2.2.3) (Minecraft 26.4)
 
 - Updated to 26.4.

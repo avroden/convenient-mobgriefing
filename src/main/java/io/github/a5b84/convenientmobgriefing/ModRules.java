@@ -65,9 +65,10 @@ public final class ModRules {
   @Nullable public static GameRule<Boolean> projectileMayInteractOverride;
 
   private static GameRule<Boolean> registerBaseRule(String name) {
-    return GameRuleBuilder.forBoolean(true)
-        .category(GameRuleCategory.MOBS)
-        .buildAndRegister(Mod.identifier(name));
+    return PolymerCompat.hideFromClients(
+        GameRuleBuilder.forBoolean(true)
+            .category(GameRuleCategory.MOBS)
+            .buildAndRegister(Mod.identifier(name)));
   }
 
   private static GameRule<Boolean> registerOverrideRule(String name, GameRule<Boolean> baseRule) {
@@ -75,13 +76,15 @@ public final class ModRules {
     Identifier overrideIdentifier =
         Mod.identifier(baseRuleIdentifier.getPath() + ".override." + name);
     GameRule<OverrideMode> overrideRule =
-        GameRuleBuilder.forEnum(OverrideMode.DEFAULT)
-            .category(GameRuleCategory.MOBS)
-            .buildAndRegister(overrideIdentifier);
+        PolymerCompat.hideFromClients(
+            GameRuleBuilder.forEnum(OverrideMode.DEFAULT)
+                .category(GameRuleCategory.MOBS)
+                .buildAndRegister(overrideIdentifier));
     return new MobGriefingOverrideDynamicGameRule(overrideRule, baseRule);
   }
 
   public static void registerRules() {
-    // Everything is done in the static initializer
+    // The rules themselves are registered in the static initializer
+    PolymerCompat.warnIfRulesAreSynced();
   }
 }
